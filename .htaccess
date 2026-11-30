@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redirect legacy PHP URLs to their canonical paths.
+RewriteRule ^projects\.php$ /projects [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+project\.php\?slug=([a-z0-9-]+)(?:[&\s]) [NC]
+RewriteRule ^project\.php$ /projects/%1? [R=301,L,NE]
+
+# Route friendly project URLs to the existing PHP pages.
+RewriteRule ^projects/?$ projects.php [END,QSA]
+RewriteRule ^projects/([a-z0-9-]+)/?$ project.php?slug=$1 [END,QSA]

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 include_once("./php/include/_bdie.php");
 include_once("./php/include/_execute.php");
+include_once("./php/include/project_blog.php");
 
 $project_colours = ['lime', 'violet', 'orange', 'blue', 'pink'];
 
@@ -100,9 +101,8 @@ function e(string $value): string
 
         <section class="work" id="work" aria-labelledby="work-title">
             <?php
-            $get_project_data_sql = "SELECT * FROM `Projects` WHERE `Display` = 1";
-            $get_project_data = ExecuteCommandNoParams($get_project_data_sql);
-
+            $get_project_data = getVisibleProjects();
+            $project_slugs = getProjectSlugs($get_project_data);
             ?>
             <div class="section-heading">
                 <div>
@@ -110,7 +110,7 @@ function e(string $value): string
                     <h2 id="work-title">Things I’ve made</h2>
                 </div>
                 <p>
-                    <?= mysqli_num_rows($get_project_data) ?> projects / always growing
+                    <?= count($get_project_data) ?> projects / always growing
                 </p>
             </div>
 
@@ -118,7 +118,7 @@ function e(string $value): string
                 <?php
                 $project_number = 1;
                 $i = 0;
-                foreach ($get_project_data as $project): ?>
+                foreach ($get_project_data as $project_index => $project): ?>
                     <article class="project <?= e($project_colours[$i]) ?>">
                         <div class="project-visual">
                             <span class="project-number"><?= e(sprintf('%02d', $project_number)) ?></span>
@@ -135,12 +135,13 @@ function e(string $value): string
                         </div>
                         <div class="project-content">
                             <p class="project-category"><?= e($project['Category']) ?></p>
-                            <h3><?= e($project['ProjectName']) ?></h3>
+                            <h3><a class="project-title-link" href="/projects/<?= urlencode($project_slugs[$project_index]) ?>"><?= e($project['ProjectName']) ?></a></h3>
                             <p class="project-description"><?= e($project['ProjectSmallDesc']) ?></p>
                             <div class="lesson">
                                 <span>What I learned</span>
                                 <p><?= e($project['ProjectSmallLearn']) ?></p>
                             </div>
+                            <a class="project-link" href="/projects/<?= urlencode($project_slugs[$project_index]) ?>">Read project notes <span aria-hidden="true">→</span></a>
                             <?php
                             if ($project['ProjectLink'] !== null && $project['ProjectLink'] !== '') {
                                 ?>
@@ -165,6 +166,7 @@ function e(string $value): string
                     }
                 endforeach; ?>
             </div>
+            <a class="all-projects-link" href="/projects">Browse all project notes <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="about" id="about" aria-labelledby="about-title">
