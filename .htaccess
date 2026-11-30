@@ -1,5 +1,12 @@
 RewriteEngine On
 
+# Admin pages.
+RewriteRule ^admin/login/?$ admin/login.php [END]
+RewriteRule ^admin/logout/?$ admin/logout.php [END]
+RewriteRule ^admin/?$ admin/projects.php [END]
+RewriteRule ^admin/projects/?$ admin/projects.php [END,QSA]
+RewriteRule ^admin/projects/edit/([A-Za-z0-9._~-]+)/?$ admin/projects.php?id=$1 [END,QSA]
+
 # Redirect legacy PHP URLs to their canonical paths.
 RewriteRule ^projects\.php$ /projects [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+project\.php\?slug=([a-z0-9-]+)(?:[&\s]) [NC]

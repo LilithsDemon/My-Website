@@ -70,6 +70,7 @@ textarea {
 
 .site-header nav {
     display: flex;
+    align-items: center;
     gap: 38px;
 }
 
@@ -563,10 +564,17 @@ textarea {
     font-size: 14px;
 }
 
+.project-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 24px;
+}
+
 .project-link {
     display: inline-flex;
     gap: 12px;
-    margin-top: 24px;
     font-weight: 800;
     text-decoration: none;
     border-bottom: 1px solid var(--ink);
@@ -879,6 +887,252 @@ footer p {
     footer p {
         position: absolute;
         margin-top: 64px;
+    }
+}
+
+.admin-login {
+    display: grid;
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    gap: 48px;
+    min-height: 100vh;
+    padding: 48px 24px;
+}
+
+.admin-login > .brand {
+    justify-self: center;
+}
+
+.admin-panel {
+    padding: 32px;
+    border: 1px solid var(--ink);
+    background: rgba(255, 255, 255, .42);
+}
+
+.admin-panel h1,
+.admin-panel h2 {
+    margin: 0 0 12px;
+    letter-spacing: -.04em;
+}
+
+.admin-panel h1 {
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.admin-panel > p:not(.kicker) {
+    color: #575752;
+}
+
+.admin-panel form > label:not(.admin-checkbox) {
+    display: block;
+    margin: 20px 0 6px;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+}
+
+.admin-panel input:not([type="checkbox"]),
+.admin-panel textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+}
+
+.admin-panel input:focus,
+.admin-panel textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.admin-panel textarea {
+    resize: vertical;
+}
+
+.admin-panel form > .button {
+    margin-top: 24px;
+}
+
+.admin-message {
+    padding: 12px 14px;
+    border: 1px solid var(--ink);
+    background: rgba(183, 164, 215, .22);
+}
+
+.admin-message.error {
+    background: #f2b6b6;
+}
+
+.admin-message.success {
+    background: #d7ef84;
+}
+
+.admin-dashboard {
+    max-width: 1320px;
+    min-height: calc(100vh - 202px);
+    margin: 0 auto;
+    padding: 72px 32px 100px;
+}
+
+.admin-dashboard-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.admin-dashboard-heading h1 {
+    margin: 0;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1;
+    letter-spacing: -.055em;
+}
+
+.admin-project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.admin-project-form .admin-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.admin-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ink);
+}
+
+.admin-project-list h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-project-list h2 span {
+    font-family: "DM Mono", monospace;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.admin-project-list ul {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-project-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.admin-project-name {
+    display: block;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.admin-project-name:hover,
+.admin-project-actions a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.admin-project-visibility {
+    display: block;
+    margin-top: 4px;
+    color: #575752;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.admin-project-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.admin-project-actions a {
+    text-decoration: none;
+}
+
+.admin-project-actions button,
+.admin-logout-form button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.admin-project-actions button {
+    color: #8d2929;
+}
+
+.admin-logout-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.admin-logout-form button {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.admin-empty {
+    color: #575752;
+}
+
+@media (max-width: 900px) {
+    .admin-project-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard {
+        padding-top: 52px;
+    }
+}
+
+@media (max-width: 620px) {
+    .admin-login {
+        align-content: center;
+        gap: 32px;
+        padding: 28px 18px;
+    }
+
+    .admin-panel {
+        padding: 24px 18px;
+    }
+
+    .admin-dashboard {
+        padding: 44px 18px 70px;
+    }
+
+    .admin-dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-project-list li {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 

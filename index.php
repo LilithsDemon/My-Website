@@ -141,21 +141,17 @@ function e(string $value): string
                                 <span>What I learned</span>
                                 <p><?= e($project['ProjectSmallLearn']) ?></p>
                             </div>
-                            <a class="project-link" href="/projects/<?= urlencode($project_slugs[$project_index]) ?>">Read project notes <span aria-hidden="true">→</span></a>
-                            <?php
-                            if ($project['ProjectLink'] !== null && $project['ProjectLink'] !== '') {
-                                ?>
-                                <a class="project-link" href="<?= e($project['ProjectLink']) ?>" target="_blank"
-                                    rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a>
-                                <?php
-                            }
-                            if ($project['Github'] !== null && $project['Github'] !== '') {
-                                ?>
-                                <a class="project-link" href="<?= e($project['Github']) ?>" target="_blank"
-                                    rel="noopener noreferrer">View github <span aria-hidden="true">↗</span></a>
-                                <?php
-                            }
-                            ?>
+                            <div class="project-actions">
+                                <a class="project-link" href="/projects/<?= urlencode($project_slugs[$project_index]) ?>">Read project notes <span aria-hidden="true">→</span></a>
+                                <?php if ($project['ProjectLink'] !== null && $project['ProjectLink'] !== ''): ?>
+                                    <a class="project-link" href="<?= e($project['ProjectLink']) ?>" target="_blank"
+                                        rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a>
+                                <?php endif; ?>
+                                <?php if ($project['Github'] !== null && $project['Github'] !== ''): ?>
+                                    <a class="project-link" href="<?= e($project['Github']) ?>" target="_blank"
+                                        rel="noopener noreferrer">View github <span aria-hidden="true">↗</span></a>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </article>
                     <?php
