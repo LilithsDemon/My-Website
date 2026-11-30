@@ -1,53 +1,11 @@
 <?php
 declare(strict_types=1);
 
-$projects = [
-    [
-        'number' => '01',
-        'title' => 'GW2 Trading Post Analytics',
-        'category' => 'Python · Data',
-        'description' => 'An application that reads live trading-post JSON data and turns thousands of market entries into clear, searchable item insights.',
-        'learned' => 'I learned how to work with external APIs, shape imperfect real-world data, and make complex information usable through a desktop interface.',
-        'url' => 'https://github.com/LilithsDemon/GW2-TradingPostTkinter',
-        'accent' => 'lime',
-    ],
-    [
-        'number' => '02',
-        'title' => 'Revision Master',
-        'category' => 'C# · Unity',
-        'description' => 'A learning tool for organising subjects and creating flashcards, definition checks, and multiple-choice quizzes.',
-        'learned' => 'This project strengthened my understanding of application architecture and showed me how to turn feedback from real study habits into evolving features.',
-        'url' => 'https://github.com/LilithsDemon/Revision-Master',
-        'accent' => 'violet',
-    ],
-    [
-        'number' => '03',
-        'title' => 'Simple Caesar Cipher',
-        'category' => 'Python · C#',
-        'description' => 'A reusable Caesar cipher implementation built in both Python and C#, designed to be simple enough to integrate into other applications.',
-        'learned' => 'Building the same algorithm in two languages improved my understanding of portable logic and the differences between ecosystems.',
-        'url' => 'https://github.com/LilithsDemon/Simple-Caeser',
-        'accent' => 'orange',
-    ],
-    [
-        'number' => '04',
-        'title' => 'Speed Test',
-        'category' => 'Python · Data',
-        'description' => 'A benchmarking tool comparing recursive and iterative Fibonacci calculations, with graph and Excel exports for readable results.',
-        'learned' => 'I learned to measure rather than assume performance, and to present technical findings in ways that are immediately understandable.',
-        'url' => 'https://github.com/LilithsDemon/SpeedTest',
-        'accent' => 'blue',
-    ],
-    [
-        'number' => '05',
-        'title' => 'Grade Calculator',
-        'category' => 'C# · University',
-        'description' => 'A terminal-based university project for storing student records and calculating and organising grades for a class.',
-        'learned' => 'This project taught me object-oriented design, defensive coding, and the value of writing small, predictable responsibilities.',
-        'url' => 'https://github.com/LilithsDemon/OOP_Grade_Calc.git',
-        'accent' => 'pink',
-    ],
-];
+include_once("./php/include/_bdie.php");
+include_once("./php/include/_execute.php");
+
+$project_colours = ['lime', 'violet', 'orange', 'blue', 'pink'];
+
 
 $status = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -69,22 +27,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-function e(string $value): string {
+function e(string $value): string
+{
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lucy Gardener — developer portfolio featuring selected projects and the lessons behind them.">
+    <meta name="description"
+        content="Lucy Gardener — developer portfolio featuring selected projects and the lessons behind them.">
     <title>Lucy Gardener — Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
+
 <body>
     <header class="site-header">
         <a class="brand" href="#top" aria-label="Lucy Gardener, back to top">
@@ -107,7 +71,8 @@ function e(string $value): string {
             <div class="hero-copy">
                 <p class="eyebrow"><span></span><span class="prompt-prefix">lucy@portfolio:~$</span> open_to_work</p>
                 <h1 id="hero-title">Building useful things,<br><em>one project at a time.</em></h1>
-                <p class="hero-intro">Hi, I’m Lucy — a developer who enjoys turning complex problems into thoughtful, practical software.</p>
+                <p class="hero-intro">Hi, I’m Lucy — a developer who enjoys turning complex problems into thoughtful,
+                    practical software.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
                     <a class="button button-secondary" href="#">Get my resume <span aria-hidden="true">↗</span></a>
@@ -121,8 +86,8 @@ function e(string $value): string {
                     <span class="portrait-code">&lt;developer<br>&nbsp;&nbsp;learning="always" /&gt;</span>
                     <div class="portrait-face">
                         <div class="face-hair"></div>
-                        <div class="face-glass left"></div>
-                        <div class="face-glass right"></div>
+                        <div class="face-eye left"></div>
+                        <div class="face-eye right"></div>
                     </div>
                 </div>
                 <div class="terminal-note" aria-label="Terminal profile summary">
@@ -134,41 +99,71 @@ function e(string $value): string {
         </section>
 
         <section class="work" id="work" aria-labelledby="work-title">
+            <?php
+            $get_project_data_sql = "SELECT * FROM `Projects` WHERE `Display` = 1";
+            $get_project_data = ExecuteCommandNoParams($get_project_data_sql);
+
+            ?>
             <div class="section-heading">
                 <div>
                     <p class="kicker">~/work</p>
                     <h2 id="work-title">Things I’ve made</h2>
                 </div>
-                <p><?= count($projects) ?> projects / always growing</p>
+                <p>
+                    <?= mysqli_num_rows($get_project_data) ?> projects / always growing
+                </p>
             </div>
 
             <div class="project-list">
-                <?php foreach ($projects as $project): ?>
-                    <article class="project <?= e($project['accent']) ?>">
+                <?php
+                $project_number = 1;
+                $i = 0;
+                foreach ($get_project_data as $project): ?>
+                    <article class="project <?= e($project_colours[$i]) ?>">
                         <div class="project-visual">
-                            <span class="project-number"><?= e($project['number']) ?></span>
+                            <span class="project-number"><?= e(sprintf('%02d', $project_number)) ?></span>
                             <div class="visual-window">
-                                <div class="window-bar"><i></i><i></i><i></i><span class="window-title">terminal — <?= e($project['number']) ?></span></div>
+                                <div class="window-bar"><i></i><i></i><i></i><span class="window-title">terminal —
+                                        <?= e(sprintf('%02d', $project_number)) ?></span></div>
                                 <div class="window-content">
                                     <span class="terminal-command"><b>$</b> ./run-project</span>
-                                    <span class="terminal-output">><?= e($project['title']) ?></span>
+                                    <span class="terminal-output">><?= e($project['ProjectName']) ?></span>
                                     <span class="window-line"></span>
                                     <span class="terminal-output complete">process complete <b>[ok]</b></span>
                                 </div>
                             </div>
                         </div>
                         <div class="project-content">
-                            <p class="project-category"><?= e($project['category']) ?></p>
-                            <h3><?= e($project['title']) ?></h3>
-                            <p class="project-description"><?= e($project['description']) ?></p>
+                            <p class="project-category"><?= e($project['Category']) ?></p>
+                            <h3><?= e($project['ProjectName']) ?></h3>
+                            <p class="project-description"><?= e($project['ProjectSmallDesc']) ?></p>
                             <div class="lesson">
                                 <span>What I learned</span>
-                                <p><?= e($project['learned']) ?></p>
+                                <p><?= e($project['ProjectSmallLearn']) ?></p>
                             </div>
-                            <a class="project-link" href="<?= e($project['url']) ?>" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+                            <?php
+                            if ($project['ProjectLink'] !== null && $project['ProjectLink'] !== '') {
+                                ?>
+                                <a class="project-link" href="<?= e($project['ProjectLink']) ?>" target="_blank"
+                                    rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a>
+                                <?php
+                            }
+                            if ($project['Github'] !== null && $project['Github'] !== '') {
+                                ?>
+                                <a class="project-link" href="<?= e($project['Github']) ?>" target="_blank"
+                                    rel="noopener noreferrer">View github <span aria-hidden="true">↗</span></a>
+                                <?php
+                            }
+                            ?>
                         </div>
                     </article>
-                <?php endforeach; ?>
+                    <?php
+                    $project_number++;
+                    $i++;
+                    if ($i >= count($project_colours)) {
+                        $i = 0;
+                    }
+                endforeach; ?>
             </div>
         </section>
 
@@ -177,8 +172,10 @@ function e(string $value): string {
             <div class="about-grid">
                 <h2 id="about-title">Curious by nature.<br>Deliberate by practice.</h2>
                 <div>
-                    <p>I’m drawn to the full process of building software: understanding the problem, learning the right tools, and shaping a clear solution.</p>
-                    <p>Every project is a chance to improve—technically and creatively. I’m currently looking for opportunities to contribute, learn, and grow alongside a team.</p>
+                    <p>I’m drawn to the full process of building software: understanding the problem, learning the right
+                        tools, and shaping a clear solution.</p>
+                    <p>Every project is a chance to improve—technically and creatively. I’m currently looking for
+                        opportunities to contribute, learn, and grow alongside a team.</p>
                 </div>
             </div>
         </section>
@@ -189,8 +186,9 @@ function e(string $value): string {
                 <h2 id="contact-title">Have a project<br>in mind?</h2>
                 <p>I’d love to hear what you’re working on. Send a message and let’s start a conversation.</p>
                 <div class="contact-links">
-                    <a href="mailto:hello@example.com">hello@example.com <span>↗</span></a>
-                    <a href="https://github.com/LilithsDemon" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+                    <a href="mailto:lucy.gardener@pm.me">lucy.gardener@pm.me <span>↗</span></a>
+                    <a href="https://github.com/LilithsDemon" target="_blank" rel="noopener noreferrer">GitHub
+                        <span>↗</span></a>
                 </div>
             </div>
             <form class="contact-form" method="post" action="#contact">
@@ -199,7 +197,8 @@ function e(string $value): string {
                 <?php elseif ($status === 'error'): ?>
                     <p class="form-status error" role="alert">Please add your name, a valid email, and a message.</p>
                 <?php elseif ($status === 'email_unavailable'): ?>
-                    <p class="form-status error" role="alert">The form could not send mail in this environment. Please use the email link instead.</p>
+                    <p class="form-status error" role="alert">The form could not send mail in this environment. Please use
+                        the email link instead.</p>
                 <?php endif; ?>
                 <label>Name
                     <input type="text" name="name" autocomplete="name" required>
@@ -213,7 +212,8 @@ function e(string $value): string {
                 <div class="honeypot" aria-hidden="true">
                     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                 </div>
-                <button class="button button-primary" type="submit">Send message <span aria-hidden="true">→</span></button>
+                <button class="button button-primary" type="submit">Send message <span
+                        aria-hidden="true">→</span></button>
             </form>
         </section>
     </main>
@@ -224,6 +224,7 @@ function e(string $value): string {
         <a href="#top" class="back-to-top">Back to top ↑</a>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="./js/script.js"></script>
 </body>
+
 </html>
